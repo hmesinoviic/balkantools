@@ -1,0 +1,13 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {vat,shift,leave,bmi} from "../src/lib/extraMath.ts";
+test("VAT round trip",()=>{for(const [v,b] of [[100,false],[117,true]] as const)assert.deepEqual(vat(v,17,b),[100,17,117])});
+test("VAT cents",()=>assert.deepEqual(vat(0.05,10,false),[0.05,0.01,0.06]));
+test("invalid VAT",()=>assert.equal(vat(-1,17,true),null));
+test("midnight",()=>assert.equal(shift("22:00","06:00",30),450));
+test("invalid shift",()=>{assert.equal(shift("08:00","08:00",0),null);assert.equal(shift("08:00","09:00",60),null)});
+test("holiday on weekend and duplicates",()=>assert.deepEqual(leave("2027-01-04","2027-01-10","2027-01-06,2027-01-06,2027-01-10",false),[4,7,3]));
+test("working Saturday",()=>assert.deepEqual(leave("2027-01-09","2027-01-09","",true),[1,1,0]));
+test("leap year",()=>assert.deepEqual(leave("2024-02-29","2024-02-29","",false),[1,1,0]));
+test("invalid date",()=>assert.equal(leave("2027-02-29","2027-03-01","",false),null));
+test("BMI",()=>{assert.equal(bmi(75,180)?.toFixed(1),"23.1");assert.equal(bmi(75,0),null)});

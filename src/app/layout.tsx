@@ -1,3 +1,4 @@
+import AnalyticsChoice from "@/components/AnalyticsChoice";
 import type { Metadata } from "next";
 import "./globals.css";
 import { Providers } from "@/components/Providers";
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
     title: "BalkanTools",
     description: "Besplatni online alati za svaki dan.",
     siteName: "BalkanTools",
-    locale: "bs_BA",
+    locale: "hr_HR",
     type: "website",
     images: ["/og.png"],
   },
@@ -41,7 +42,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="bs" suppressHydrationWarning>
+    <html lang="hr" suppressHydrationWarning>
       <head>
         <meta
           name="google-adsense-account"
@@ -59,7 +60,7 @@ export default function RootLayout({
           <main>{children}</main>
           <Footer />
         </Providers>
-        <Analytics />
+        <AnalyticsChoice><Analytics/></AnalyticsChoice>
       </body>
     </html>
   );
