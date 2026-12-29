@@ -1,0 +1,13 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {discount,loan,fuel,takeHome,grossFromNet,daysBetween,weightedAverage,pageSelection} from "../src/lib/calculations.ts";
+test("discount",()=>assert.deepEqual(discount(100,20),{savings:20,final:80}));
+test("loan zero rate",()=>assert.deepEqual(loan(1200,0,12),{monthly:100,total:1200,interest:0}));
+test("loan standard amortization",()=>assert.ok(Math.abs(loan(20000,5,60).monthly-377.4247)<.001));
+test("fuel round trip",()=>assert.deepEqual(fuel(100,5,2,2,true),{km:200,liters:10,total:20,each:10}));
+test("salary inversion",()=>{const n=takeHome(2000,30,10,300).net;assert.ok(Math.abs(grossFromNet(n,30,10,300).gross-2000)<1e-8)});
+test("salary under allowance",()=>assert.equal(grossFromNet(200,20,10,300).gross,250));
+test("dates cross daylight saving",()=>assert.equal(daysBetween("2024-03-30","2024-04-01",false),2));
+test("weighted grade",()=>assert.equal(weightedAverage([{grade:8,weight:1},{grade:10,weight:3}]),9.5));
+test("page range",()=>assert.deepEqual(pageSelection("1-3,5,2",5),[0,1,2,4]));
+test("page range rejects invalid",()=>assert.throws(()=>pageSelection("0,7",5)));

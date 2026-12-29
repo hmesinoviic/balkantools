@@ -1,0 +1,8 @@
+import type {Metadata} from "next";
+import "./globals.css";
+import {Providers} from "@/components/Providers";
+import {Header,Footer} from "@/components/Shell";
+import {SITE_URL} from "@/lib/site";
+import Analytics from "@/components/Analytics";
+export const metadata:Metadata={metadataBase:new URL(SITE_URL),title:{default:"BalkanTools – Besplatni online alati",template:"%s | BalkanTools"},description:"Besplatni online kalkulatori, PDF alati, QR generator, kompresor slika i drugi praktični alati bez registracije.",applicationName:"BalkanTools",openGraph:{title:"BalkanTools",description:"Besplatni online alati za svaki dan.",siteName:"BalkanTools",locale:"bs_BA",type:"website",images:["/og.png"]},twitter:{card:"summary_large_image",images:["/og.png"]},robots:{index:true,follow:true},icons:{icon:"/icon.svg"}};
+export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="bs" suppressHydrationWarning><body><Providers><Header/>{children}<Footer/><Analytics/></Providers></body></html>}
