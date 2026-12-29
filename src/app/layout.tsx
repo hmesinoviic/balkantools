@@ -42,6 +42,13 @@ export default function RootLayout({
 }) {
   return (
     <html lang="bs" suppressHydrationWarning>
+      <head>
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7229557902062591"
+          crossOrigin="anonymous"
+        ></script>
+      </head>
       <body>
         <Providers>
           <Header />
